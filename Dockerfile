@@ -30,7 +30,7 @@ RUN go test ./...
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /quickvote ./cmd/quickvote
 
 # --- Stage 3: minimal runtime image -----------------------------------------
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -u 10001 quickvote
 COPY --from=build /quickvote /quickvote
 RUN mkdir -p /data && chown quickvote:quickvote /data
